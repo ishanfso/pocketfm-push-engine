@@ -238,3 +238,18 @@ details.more { margin-top: 6px; } details.more > summary { cursor: pointer; colo
 .leadsec .wrap { padding-block: 8px 24px; }
 .leadsec .lede { margin: 0; max-width: 36em; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.55; }
 .sec.ps { border-top: 0; padding-top: 8px; }
+
+body[data-view="quick"] .fullview { display: none; }
+body[data-view="full"] .quickview { display: none; }
+.vsw { margin-left: 4px; flex: 0 0 auto; } .vsw button { padding: 5px 12px; font-size: 13px; }
+.top nav { margin-left: auto; }
+.quick h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.15; font-weight: 750; margin: 34px 0 12px; }
+.quick h2:first-child { margin-top: 8px; }
+.quick ol.p6 { list-style: none; padding: 0; margin: 12px 0 14px; }
+.quick ol.p6 li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; margin: 7px 0; }
+.quick ol.p6 li b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.quick figure { margin: 18px 0 8px; }
+.tofullrow { margin-top: 30px !important; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.tofullrow .muted { color: var(--muted); font-size: 14px; flex: 1 1 20em; }
+.quickview .wrap { padding-bottom: 48px; }
+@media (max-width: 560px) { .vsw button { padding: 5px 9px; } .top .wrap { gap: 8px; } }

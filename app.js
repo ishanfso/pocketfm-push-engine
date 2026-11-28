@@ -31,6 +31,23 @@
   $$('#secnav a').forEach(a => a.addEventListener('click', () => { const t = document.getElementById(a.dataset.sec); if (t) { setOpen(t, true); syncAll(); } }));
   syncAll(); if (location.hash) goto();
 
+  /* ---------- quick / full version ---------- */
+  const vbtns = $$('.vsw button');
+  if (vbtns.length) {
+    const setView = (v, keepScroll) => {
+      body.dataset.view = v;
+      vbtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+      store.set('pn-view', v);
+      const p = $('#problem'); if (p) { setOpen(p, v === 'full'); syncAll(); }
+      if (!keepScroll) window.scrollTo(0, 0);
+    };
+    vbtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+    const tf = $('.tofull'); if (tf) tf.addEventListener('click', () => setView('full'));
+    const qv = new URLSearchParams(location.search).get('view');
+    const hashSec = location.hash && document.getElementById(location.hash.slice(1));
+    setView(qv === 'full' || qv === 'quick' ? qv : (hashSec && hashSec.classList.contains('sec') && hashSec.id !== 'problem') ? 'full' : (store.get('pn-view') === 'full' ? 'full' : 'quick'), true);
+  }
+
   /* ---------- section nav highlight ---------- */
   const links = $$('#secnav a');
   const byId = Object.fromEntries(links.map(a => [a.dataset.sec, a]));
