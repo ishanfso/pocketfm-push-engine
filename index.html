@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=mx0vrln1">
+<link rel="stylesheet" href="style.css?v=mx0vu2j1">
 </head>
 <body data-mode="doc" data-page="read">
 <header class="top"><div class="wrap">
@@ -127,12 +127,9 @@
 <p>Slower jobs run in the background: profiles refresh daily, push text is written when an episode is published, and the models retrain on new results every few days.</p>
 <p><b>Details.</b> Sections 4.1 to 4.5 expand on the components above, in this order: the data each part uses, how one push is picked, the agent's role, how new shows are explored, and one worked example that ties it together.</p></div>
       <div class="talk prose"><p class="tt">Talk track</p><p>Here is the end state. Eight components, each closing a gap. Signals collect everything at listener level, including what each push led to.</p><p>The listener model turns that into a profile and a current state. The candidate generator lists the pushes we could send right now. Eligibility rules are fixed limits no model can break: consent, quiet hours, daily caps.</p><p>The decision policy decides whether to send, how many today, at what hour, and which push. The agent review uses an L L M to read what numbers can't, and only advises. The copy studio writes the push from the actual episode, like its cliffhanger line.</p><p>And experiments keep a holdout on today's pushes, so we can prove what the new system adds. Every push goes through seven steps in order. The rules always run before any model decides.</p><p>And it runs per listener, on events like an unlock or a story ending, or on a regular check, not as one daily batch.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="s4-1" data-clip="s4_1">
-  <div class="wrap">
+<div class="subs">
+<section class="sec sub" id="s4-1" data-clip="s4_1">
+  <div class="subwrap">
     <div class="sec-h"><h3><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="s4-1-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2"><span class='num'>4.1</span> Data each part uses</span></button></h3><button class="say" data-clip="s4_1" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="s4_1"></span></button></div>
     <div class="sec-body" id="s4-1-body">
       <div class="doc prose">
@@ -143,8 +140,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-2" data-clip="s4_2">
-  <div class="wrap">
+<section class="sec sub" id="s4-2" data-clip="s4_2">
+  <div class="subwrap">
     <div class="sec-h"><h3><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="s4-2-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2"><span class='num'>4.2</span> How one push is picked</span></button></h3><button class="say" data-clip="s4_2" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="s4_2"></span></button></div>
     <div class="sec-body" id="s4-2-body">
       <div class="doc prose">
@@ -165,8 +162,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-3" data-clip="s4_3">
-  <div class="wrap">
+<section class="sec sub" id="s4-3" data-clip="s4_3">
+  <div class="subwrap">
     <div class="sec-h"><h3><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="s4-3-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2"><span class='num'>4.3</span> The agent's role</span></button></h3><button class="say" data-clip="s4_3" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="s4_3"></span></button></div>
     <div class="sec-body" id="s4-3-body">
       <div class="doc prose">
@@ -185,8 +182,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-4" data-clip="s4_4">
-  <div class="wrap">
+<section class="sec sub" id="s4-4" data-clip="s4_4">
+  <div class="subwrap">
     <div class="sec-h"><h3><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="s4-4-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2"><span class='num'>4.4</span> Exploring new shows</span></button></h3><button class="say" data-clip="s4_4" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="s4_4"></span></button></div>
     <div class="sec-body" id="s4-4-body">
       <div class="doc prose">
@@ -206,8 +203,8 @@
   </div>
 </section>
 
-<section class="sec" id="s4-5" data-clip="s4_5">
-  <div class="wrap">
+<section class="sec sub" id="s4-5" data-clip="s4_5">
+  <div class="subwrap">
     <div class="sec-h"><h3><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="s4-5-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2"><span class='num'>4.5</span> Worked example</span></button></h3><button class="say" data-clip="s4_5" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="s4_5"></span></button></div>
     <div class="sec-body" id="s4-5-body">
       <div class="doc prose">
@@ -215,6 +212,9 @@
 <div class="tbl"><table><thead><tr><th>Step</th><th>What happens for Priya</th></tr></thead><tbody><tr><td data-label="Step">1 Signals</td><td data-label="What happens for Priya">Ep 211 ended on a cliffhanger at 11:40 pm; wait timer ends 6 pm; she listened 9 of the last 10 nights around 10 pm; 8-day streak; she commented "can't wait for Ria to expose him"</td></tr><tr><td data-label="Step">2 Listener model</td><td data-label="What happens for Priya">State: Waiting (caught up to her last playable episode). Taste: revenge drama, strong female lead. Usual time: 10 pm. Language: Hindi</td></tr><tr><td data-label="Step">3 Candidate generator</td><td data-label="What happens for Priya">(a) "Episode 212 is free", (b) streak reminder, (c) a new revenge-drama pilot, (d) a show trending in her city</td></tr><tr><td data-label="Step">4 Eligibility rules</td><td data-label="What happens for Priya">All allowed: pushes are on, no sends yet today,</td></tr><tr><td data-label="Step">5 Decision policy</td><td data-label="What happens for Priya">Picks one push: "Episode 212 is free". Sends it at 9:45 pm, just before she usually listens, not at 6 pm when the episode unlocks but she is at work. Skips the streak reminder, because listening to episode 212 saves her streak anyway. Keeps the new pilot for later, when she finishes this story. Agent review reads her comment about Ria and suggests using it in the text</td></tr><tr><td data-label="Step">6 Copy studio</td><td data-label="What happens for Priya">"Ria finally has the proof. Episode 212 is free tonight." Checked: Hindi, short, nothing past episode 211</td></tr><tr><td data-label="Step">7 Send and log</td><td data-label="What happens for Priya">Sent 9:45 pm, opened 9:52, she listened to 3 episodes, no mute. Logged, and compared with similar listeners in the holdout</td></tr></tbody></table></div>
 <p>Today's system would have sent her 5 fixed pushes (8, 11, 13, 17, 22), including a "continue listening" push at 11 am while she is at work, and nothing tied to the 6 pm unlock.</p></div>
       <div class="talk prose"><p class="tt">Talk track</p><p>Here is one listener, as an illustration, not real data. Priya listens in Hindi to a revenge drama, around ten at night. Last night she finished episode two eleven on a cliffhanger.</p><p>m. The engine sees that she listened nine of the last ten nights around ten, has an eight-day streak, and commented, can't wait for Ria to expose him. She is in the waiting state.</p><p>The candidates: episode two twelve is free, a streak reminder, a new revenge-drama pilot, and a show trending in her city. All pass the rules. The policy picks one: episode two twelve is free, sent at nine forty-five, just before she usually listens, not at six when it unlocks and she is at work.</p><p>It skips the streak reminder, because listening to episode two twelve saves her streak anyway, and keeps the pilot for later. The copy studio writes: Ria finally has the proof. Episode two twelve is free tonight.</p><p>She opened it at nine fifty-two and listened to three episodes. m. m.</p><p>unlock.</p></div>
+    </div>
+  </div>
+</section></div>
     </div>
   </div>
 </section>
@@ -331,7 +331,7 @@
   <button id="pclose" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></div>
 <audio id="aud" preload="none"></audio>
-<script src="engine.js?v=mx0vrln1"></script>
-<script src="app.js?v=mx0vrln1"></script>
+<script src="engine.js?v=mx0vu2j1"></script>
+<script src="app.js?v=mx0vu2j1"></script>
 </body>
 </html>

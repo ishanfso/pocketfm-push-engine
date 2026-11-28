@@ -19,7 +19,7 @@
   /* ---------- collapsible sections ---------- */
   const secs = $$('section.sec').filter(s => $('.tog', s));
   const setOpen = (s, open) => { s.classList.toggle('closed', !open); $('.tog', s).setAttribute('aria-expanded', open); };
-  function openFor(hash) { const t = hash && document.getElementById(hash.slice(1)); if (t && t.classList.contains('sec')) { setOpen(t, true); return t; } return null; }
+  function openFor(hash) { const t = hash && document.getElementById(hash.slice(1)); if (t && t.classList.contains('sec')) { let p = t; while (p) { setOpen(p, true); p = p.parentElement && p.parentElement.closest('section.sec'); } return t; } return null; }
   secs.forEach(s => { $('.tog', s).addEventListener('click', () => setOpen(s, s.classList.contains('closed'))); });
   secs.forEach((s, i) => setOpen(s, i === 0));
   const ea = $('#expall');

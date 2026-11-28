@@ -223,3 +223,11 @@ details.more { margin-top: 6px; } details.more > summary { cursor: pointer; colo
 .tog .chev { margin-top: .16em; }
 .tog { gap: 12px; }
 .tog .tt2 { flex: 1 1 auto; min-width: 0; }
+
+.sec.closed { padding-block: 14px; }
+.sec.closed .sec-h { margin-bottom: 0; }
+.sec .subs { margin-top: 26px; border-left: 2px solid var(--rule); padding-left: 18px; }
+.sec.sub { border-top: 1px dashed var(--rule); padding-block: 20px; }
+.sec.sub.closed { padding-block: 10px; }
+.sec.sub .sec-h h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); }
+.sec.sub .tog .chev { width: 22px; height: 22px; }
