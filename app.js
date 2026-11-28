@@ -21,7 +21,7 @@
   const setOpen = (s, open) => { s.classList.toggle('closed', !open); $('.tog', s).setAttribute('aria-expanded', open); };
   function openFor(hash) { const t = hash && document.getElementById(hash.slice(1)); if (t && t.classList.contains('sec')) { let p = t; while (p) { setOpen(p, true); p = p.parentElement && p.parentElement.closest('section.sec'); } return t; } return null; }
   secs.forEach(s => { $('.tog', s).addEventListener('click', () => setOpen(s, s.classList.contains('closed'))); });
-  secs.forEach((s, i) => setOpen(s, i === 0));
+  secs.forEach(s => setOpen(s, s.dataset.open === '1' || s.id === 's1'));
   const ea = $('#expall');
   function syncAll() { if (ea) ea.textContent = secs.every(s => !s.classList.contains('closed')) ? 'Collapse all' : 'Expand all'; }
   if (ea) ea.addEventListener('click', () => { const allOpen = secs.every(s => !s.classList.contains('closed')); secs.forEach(s => setOpen(s, !allOpen)); syncAll(); });

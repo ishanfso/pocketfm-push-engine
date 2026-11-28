@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=mx0vu2j1">
+<link rel="stylesheet" href="style.css?v=mx0vw4di">
 </head>
 <body data-mode="doc" data-page="read">
 <header class="top"><div class="wrap">
@@ -33,8 +33,35 @@
 <section class="hero"><div class="wrap">
   <h1>Pocket FM push engine: a <span class="pn">learning system</span>, not a schedule</h1>
   <p class="byline">28 Nov 2026 · Ishan Sharma</p>
-  <p class="lede">Push at Pocket FM should be built as a closed loop: decide who, when, what and how much from each listener's long-term persona and short-term state, send fewer and better messages, and learn from every send.</p>
 </div></section>
+
+<section class="sec ps" id="problem" data-open="1"><div class="wrap">
+  <div class="sec-h"><h2><button class="tog" type="button" style="background:none;border:0;padding:0" aria-expanded="true" aria-controls="problem-body"><svg class="chev" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="tt2">Problem statement</span></button></h2></div>
+  <div class="sec-body" id="problem-body">
+    <div class="quote">
+      <h3>Smarter AI Led PN Engine</h3>
+      <p>Pocket FM wants to improve its daily push-notification engine. It sends a small number of notifications to each user using a mix of business rules, content availability, and exploratory recommendations. The goal is to increase meaningful engagement—DAU days, retention, and playtime—while keeping the system relevant, reliable, and safe to operate.</p>
+      <p>The current system is largely rule-based, with predetermined time slots and copy. For example:</p>
+      <ul>
+        <li>Active users: a typical day may include a morning reminder such as “Before the day gets busy…”, a character callback such as “{character} is calling you back”, a midday listening prompt, a social-proof message, and a night reminder such as “One more episode before you sleep?”.</li>
+        <li>Lapsed users: the path may branch on a simple condition such as coin balance—one route might say “Coins waiting for {last_show_title}”, while another might highlight “We’ve got free episodes waiting for you”.</li>
+      </ul>
+      <p>These examples describe the current setup, not a required solution.</p>
+      <p><b>Assignment:</b><br>You need to design or evolve this notification engine to increase meaningful engagement—DAU days, retention, and playtime—without sacrificing user relevance, notification quality, or operational reliability? <b><i>Where could AI or LLMs add value, and where would deterministic rules or other approaches be preferable?</i></b></p>
+      <p><b>How to approach the assignment:</b></p>
+      <ul>
+        <li>How the system should decide who receives a notification and when.</li>
+        <li>What type of notification or user action the system should choose for each context.</li>
+        <li>How to balance immediate response with longer-term engagement and user experience.</li>
+        <li>How user context and personalisation should influence the decision.</li>
+        <li>How to introduce and evaluate new ideas without compromising reliability.</li>
+        <li>How to define success, test the design, and roll it out safely.</li>
+      </ul>
+      <p>Please state your assumptions and describe your decision process end to end.</p>
+    </div>
+  </div>
+</div></section>
+<section class="leadsec"><div class="wrap"><p class="lede">Push at Pocket FM should be built as a closed loop: decide who, when, what and how much from each listener's long-term persona and short-term state, send fewer and better messages, and learn from every send.</p></div></section>
 <div class="modebar" id="read"><div class="wrap">
   <div class="seg" role="group" aria-label="Reading mode"><button id="m-doc" aria-pressed="true">Document</button><button id="m-talk" aria-pressed="false">Talk track</button></div>
   <span class="hint" id="modeHint">The document as written.</span>
@@ -331,7 +358,7 @@
   <button id="pclose" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></div>
 <audio id="aud" preload="none"></audio>
-<script src="engine.js?v=mx0vu2j1"></script>
-<script src="app.js?v=mx0vu2j1"></script>
+<script src="engine.js?v=mx0vw4di"></script>
+<script src="app.js?v=mx0vw4di"></script>
 </body>
 </html>

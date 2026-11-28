@@ -231,3 +231,10 @@ details.more { margin-top: 6px; } details.more > summary { cursor: pointer; colo
 .sec.sub.closed { padding-block: 10px; }
 .sec.sub .sec-h h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); }
 .sec.sub .tog .chev { width: 22px; height: 22px; }
+
+.quote { max-width: 46em; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 20px clamp(16px, 3vw, 28px); font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.55; }
+.quote h3 { font: 700 1.35rem/1.2 Georgia, "Times New Roman", serif; margin: 0 0 12px; }
+.quote p { margin: 0 0 12px; } .quote ul { margin: 0 0 12px; padding-left: 22px; } .quote li { margin: 5px 0; }
+.leadsec .wrap { padding-block: 8px 24px; }
+.leadsec .lede { margin: 0; max-width: 36em; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.55; }
+.sec.ps { border-top: 0; padding-top: 8px; }
