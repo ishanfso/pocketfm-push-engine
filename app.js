@@ -11,12 +11,10 @@
     body.dataset.mode = m;
     $('#m-doc').setAttribute('aria-pressed', m === 'doc');
     $('#m-talk').setAttribute('aria-pressed', m === 'talk');
-    $('#modeHint').textContent = m === 'doc' ? 'The full write-up, with diagrams.' : 'The same story as a script: what I would say out loud.';
+    $('#modeHint').textContent = m === 'doc' ? 'The document as written.' : 'The same story as a script, the way I would say it.';
     store.set('pn-mode', m);
   }
-  $('#m-doc').addEventListener('click', () => setMode('doc'));
-  $('#m-talk').addEventListener('click', () => setMode('talk'));
-  setMode(store.get('pn-mode') === 'talk' ? 'talk' : 'doc');
+  if ($('#m-doc')) { $('#m-doc').addEventListener('click', () => setMode('doc')); $('#m-talk').addEventListener('click', () => setMode('talk')); setMode(store.get('pn-mode') === 'talk' ? 'talk' : 'doc'); }
 
   /* ---------- section nav highlight ---------- */
   const links = $$('#secnav a');
@@ -35,7 +33,7 @@
 
   /* ---------- audio ---------- */
   const aud = $('#aud'), player = $('#player'), pp = $('#pp'), pti = $('#pti'), pfill = $('#pfill'), ptm = $('#ptm'), pbar = $('#pbar'), pspd = $('#pspd');
-  const order = ['intro', 'sim', 's1', 's2', 's3', 's4', 's4_1', 's4_2', 's4_3', 's4_4', 's4_5', 's5', 's6', 's7', 's8', 's9', 's10'];
+  const order = []; $$('[data-clip]').forEach(el => { if (!order.includes(el.dataset.clip)) order.push(el.dataset.clip); });
   const titles = { intro: 'Start here', sim: 'Try the engine' };
   $$('section.sec[data-clip]').forEach(s => { const h = $('h2,h3', s); if (h) titles[s.dataset.clip] = h.textContent.trim(); });
   let cur = null, chain = false;
@@ -45,7 +43,7 @@
   function paint() {
     $$('.say').forEach(b => { const on = b.dataset.clip === cur && !aud.paused; b.setAttribute('aria-pressed', on); const l = $('.lbl', b); if (l) l.textContent = on ? 'Pause' : (b.dataset.clip === 'intro' ? 'Hear the intro' : 'Listen'); });
     $$('section.sec').forEach(s => { const h = $('h2,h3', s); if (h) h.classList.toggle('cur', s.dataset.clip === cur && !aud.paused); });
-    const pa = $('#playAll'); if (pa) { pa.lastChild.textContent = chain && !aud.paused ? ' Pause' : ' Listen to the whole thing'; }
+    const pa = $('#playAll'); if (pa) { $('.lbl', pa).textContent = chain && !aud.paused ? 'Pause' : 'Listen to the whole thing'; }
     pp.innerHTML = aud.paused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
     pp.setAttribute('aria-label', aud.paused ? 'Play' : 'Pause');
   }
@@ -62,7 +60,7 @@
     const id = b.dataset.clip; chain = false;
     if (cur === id && !aud.paused) aud.pause(); else play(id, false);
   }));
-  $('#playAll').addEventListener('click', () => { if (chain && !aud.paused) { aud.pause(); return; } chain = true; play(cur && chain && aud.paused && order.includes(cur) ? cur : 'intro', true); });
+  if ($('#playAll')) $('#playAll').addEventListener('click', () => { if (chain && !aud.paused) { aud.pause(); return; } chain = true; play(cur && chain && aud.paused && order.includes(cur) ? cur : 'intro', true); });
   pp.addEventListener('click', () => { if (!cur) return; if (aud.paused) aud.play().catch(() => {}); else aud.pause(); });
   $('#pnext').addEventListener('click', () => { chain = true; next(); });
   $('#pclose').addEventListener('click', () => { aud.pause(); chain = false; player.classList.remove('on'); paint(); });
@@ -87,6 +85,7 @@
     F.forEach(k => { const el = $('#f-' + k); const val = bool.includes(k) ? (v[k] ? '1' : '0') : String(v[k]); el.value = val; });
   }
   const presetsEl = $('#presets');
+  if (!presetsEl) return;
   E.PRESETS.forEach((p, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = p.name; b.setAttribute('aria-pressed', 'false'); b.dataset.id = p.id;
     b.addEventListener('click', () => { write(p.v); select(p.id); render(); });

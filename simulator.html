@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Push engine simulator</title>
+<meta name="description" content="Pick a listener and watch the push engine decide what to send, then compare it with a fixed timetable.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Push engine simulator">
+<meta property="og:description" content="Pick a listener and watch the push engine decide what to send, then compare it with a fixed timetable.">
+<meta property="og:url" content="https://ishanfso.github.io/pocketfm-push-engine/simulator.html">
+<meta property="og:image" content="https://ishanfso.github.io/pocketfm-push-engine/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Push engine simulator">
+<meta name="twitter:description" content="Pick a listener and watch the push engine decide what to send, then compare it with a fixed timetable.">
+<meta name="twitter:image" content="https://ishanfso.github.io/pocketfm-push-engine/og.png">
+<meta name="theme-color" content="#eef0f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sim">
+<header class="top"><div class="wrap">
+  <a class="me" href="https://ishansharma.co">Ishan Sharma</a>
+  <nav aria-label="Pages"><a href="./">Read</a><a href="answers.html">Answers</a><a href="simulator.html" class="on" aria-current="page">Simulator</a></nav>
+</div></header>
+<main>
+<section class="sec sim" id="sim" data-clip="sim">
+  <div class="wrap">
+    <div class="sec-h"><h2>Pick a listener. See what the engine sends.</h2><button class="say" data-clip="sim" aria-pressed="false" aria-label="Listen to this section"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L6.5 3.64A1 1 0 0 0 5 4.5z"/></svg><span class="lbl">Listen</span><span class="dur" data-dur="sim"></span></button></div>
+    <p class="sub">Pick a listener from the list, or set your own. The engine runs the checks from section 4.2 and shows what today's fixed timetable would have sent next to its own choice. The numbers are made up to show the logic, so don't read them as real results.</p>
+    <div class="presets" id="presets" role="group" aria-label="Ready-made listeners"></div>
+    <span class="chipd" id="presetDesc"></span>
+    <div class="simgrid">
+      <div>
+        <div class="panel">
+          <h3>Who they are</h3>
+          <div class="fld"><label for="f-state">Listener state</label><select id="f-state"><option value="new">New or sampling</option><option value="hooked">Hooked</option><option value="waiting">Waiting</option><option value="between">Between stories</option><option value="never">Never hooked</option><option value="paused">Paused mid-story</option><option value="gaveup">Gave up waiting</option><option value="drifted">Drifted away</option></select></div>
+          <div class="two">
+            <div class="fld"><label for="f-habit">Usually listens around</label><select id="f-habit"><option value="8">8 am</option><option value="13">1 pm</option><option value="19">7 pm</option><option value="22">10 pm</option></select></div>
+            <div class="fld"><label for="f-now">It is now</label><select id="f-now"><option value="8">8:00 am</option><option value="14">2:00 pm</option><option value="19">7:00 pm</option><option value="21.5">9:30 pm</option></select></div>
+          </div>
+          <div class="two">
+            <div class="fld"><label for="f-taste">Favourite genre</label><select id="f-taste"><option value="revenge">Revenge drama</option><option value="romance">Romance</option><option value="thriller">Thriller</option></select></div>
+            <div class="fld"><label for="f-lang">Language</label><select id="f-lang"><option value="hi">Hindi</option><option value="en">English</option></select></div>
+          </div>
+          <details class="more" open><summary>Right now</summary>
+            <div class="two">
+              <div class="fld"><label for="f-streak">Streak</label><select id="f-streak"><option value="0">No streak</option><option value="8">8-day streak</option></select></div>
+              <div class="fld"><label for="f-timer">Wait timer</label><select id="f-timer"><option value="none">None</option><option value="running">Running (locked)</option><option value="ended">Ended (free)</option></select></div>
+            </div>
+            <div class="two">
+              <div class="fld"><label for="f-newEp">New episode today</label><select id="f-newEp"><option value="0">No</option><option value="1">Yes</option></select></div>
+              <div class="fld"><label for="f-coins">Coins</label><select id="f-coins"><option value="0">None</option><option value="1">Has coins</option></select></div>
+            </div>
+            <div class="two">
+              <div class="fld"><label for="f-ignored">Pushes ignored in a row</label><select id="f-ignored"><option value="0">0</option><option value="1">1</option><option value="3">3</option><option value="6">6 or more</option></select></div>
+              <div class="fld"><label for="f-sent">Sent already today</label><select id="f-sent"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div>
+            </div>
+            <div class="fld"><label for="f-perm">Notification setting</label><select id="f-perm"><option value="all">All on</option><option value="episodes">Episode alerts only</option></select></div>
+            <div class="fld"><label for="f-comment">Latest comment or review</label><select id="f-comment"><option value="none">Nothing notable</option><option value="excited">Excited: wants a character to win</option><option value="angry">Upset about a plot twist</option><option value="notif">Complained about too many pushes</option></select></div>
+          </details>
+        </div>
+      </div>
+      <div>
+        <div class="compare" id="compare"></div>
+        <div class="trace" id="trace"></div>
+        <p class="fine">The structure follows sections 4.1 to 4.5 of the document. The probabilities, costs and show names are my own made-up numbers.</p>
+      </div>
+    </div>
+  </div>
+</section></main>
+<footer class="foot"><div class="wrap">
+  <p>Independent case study by <a href="https://ishansharma.co">Ishan Sharma</a>. Not affiliated with, or endorsed by, Pocket FM.</p>
+  <p>The description of today's system is inferred from the case, not confirmed. Simulator numbers, shows and copy are made up to show the logic. Narration is an AI voice (ElevenLabs) reading my own script.</p>
+</div></footer>
+<div class="player" id="player" role="region" aria-label="Audio player"><div class="row">
+  <button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <div class="ti" id="pti">Now playing</div>
+  <div class="bar" id="pbar"><i id="pfill"></i></div>
+  <span class="tm" id="ptm">0:00</span>
+  <button class="spd" id="pspd" aria-label="Playback speed">1x</button>
+  <button id="pnext" aria-label="Next section"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l10 8-10 8zM18 4h2v16h-2z"/></svg></button>
+  <button id="pclose" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></div>
+<audio id="aud" preload="none"></audio>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
