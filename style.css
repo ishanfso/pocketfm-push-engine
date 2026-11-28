@@ -209,3 +209,13 @@ details.more { margin-top: 6px; } details.more > summary { cursor: pointer; colo
 
 .short { font-size: 1.15rem; line-height: 1.5; font-weight: 600; margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--hi); }
 .formula { margin: 14px 0 18px; padding: 12px 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; font: 500 1.05rem/1.4 "Instrument Sans", serif; overflow-x: auto; max-width: 44em; }
+
+.tog { display: inline-flex; align-items: flex-start; gap: 10px; width: 100%; border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+.tog:hover .tt2 { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tog .chev { flex: 0 0 auto; width: 26px; height: 26px; margin-top: .12em; color: var(--ink); transition: transform .2s; }
+.sec.closed .tog .chev { transform: rotate(-90deg); }
+.sec.closed .sec-body { display: none; }
+.sec.closed .sec-h { margin-bottom: 0; }
+.expall { border: 1.5px solid var(--text); border-radius: 8px; background: transparent; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.expall:hover { background: var(--hi); }
+.sec-h h2, .sec-h h3 { cursor: pointer; }

@@ -16,6 +16,21 @@
   }
   if ($('#m-doc')) { $('#m-doc').addEventListener('click', () => setMode('doc')); $('#m-talk').addEventListener('click', () => setMode('talk')); setMode(store.get('pn-mode') === 'talk' ? 'talk' : 'doc'); }
 
+  /* ---------- collapsible sections ---------- */
+  const secs = $$('section.sec').filter(s => $('.tog', s));
+  const setOpen = (s, open) => { s.classList.toggle('closed', !open); $('.tog', s).setAttribute('aria-expanded', open); };
+  function openFor(hash) { const t = hash && document.getElementById(hash.slice(1)); if (t && t.classList.contains('sec')) { setOpen(t, true); return t; } return null; }
+  secs.forEach(s => { $('.tog', s).addEventListener('click', () => setOpen(s, s.classList.contains('closed'))); });
+  secs.forEach((s, i) => setOpen(s, i === 0));
+  const ea = $('#expall');
+  function syncAll() { if (ea) ea.textContent = secs.every(s => !s.classList.contains('closed')) ? 'Collapse all' : 'Expand all'; }
+  if (ea) ea.addEventListener('click', () => { const allOpen = secs.every(s => !s.classList.contains('closed')); secs.forEach(s => setOpen(s, !allOpen)); syncAll(); });
+  secs.forEach(s => $('.tog', s).addEventListener('click', syncAll));
+  const goto = () => { const t = openFor(location.hash); syncAll(); if (t) setTimeout(() => t.scrollIntoView(), 30); };
+  window.addEventListener('hashchange', goto);
+  $$('#secnav a').forEach(a => a.addEventListener('click', () => { const t = document.getElementById(a.dataset.sec); if (t) { setOpen(t, true); syncAll(); } }));
+  syncAll(); if (location.hash) goto();
+
   /* ---------- section nav highlight ---------- */
   const links = $$('#secnav a');
   const byId = Object.fromEntries(links.map(a => [a.dataset.sec, a]));
