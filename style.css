@@ -219,3 +219,7 @@ details.more { margin-top: 6px; } details.more > summary { cursor: pointer; colo
 .expall { border: 1.5px solid var(--text); border-radius: 8px; background: transparent; padding: 5px 12px; font-size: 13px; font-weight: 600; }
 .expall:hover { background: var(--hi); }
 .sec-h h2, .sec-h h3 { cursor: pointer; }
+
+.tog .chev { margin-top: .16em; }
+.tog { gap: 12px; }
+.tog .tt2 { flex: 1 1 auto; min-width: 0; }
