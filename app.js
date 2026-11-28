@@ -48,17 +48,14 @@
     setView(qv === 'full' || qv === 'quick' ? qv : (hashSec && hashSec.classList.contains('sec') && hashSec.id !== 'problem') ? 'full' : (store.get('pn-view') === 'full' ? 'full' : 'quick'), true);
   }
 
-  /* ---------- first-visit pointer at the Quick / Full switch ---------- */
-  const ft = $('#ftux'), sw = $('.vsw');
-  if (ft && sw) {
-    let shown = false;
-    const place = () => { const r = sw.getBoundingClientRect(); ft.style.top = (r.bottom + 56) + 'px'; ft.style.right = Math.max(16, window.innerWidth - r.right) + 'px'; };
-    const hide = () => { ft.hidden = true; sw.classList.remove('pulse'); store.set('pn-ftux', '1'); };
-    if (!store.get('pn-ftux')) setTimeout(() => { place(); ft.hidden = false; sw.classList.add('pulse'); shown = true; }, 900);
-    window.addEventListener('resize', () => { if (shown && !ft.hidden) place(); });
-    $('#ftuxok').addEventListener('click', hide);
-    $$('.vsw button').forEach(b => b.addEventListener('click', hide));
-    document.addEventListener('pn-view', hide);
+  /* ---------- first visit: pulse the switch for a few seconds ---------- */
+  const sw = $('.vsw');
+  if (sw && !store.get('pn-ftux')) {
+    sw.classList.add('pulse');
+    const stop = () => { sw.classList.remove('pulse'); store.set('pn-ftux', '1'); };
+    setTimeout(stop, 7000);
+    $$('.vsw button').forEach(b => b.addEventListener('click', stop));
+    document.addEventListener('pn-view', stop);
   }
 
   /* ---------- section nav highlight ---------- */

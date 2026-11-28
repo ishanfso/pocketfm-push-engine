@@ -271,3 +271,7 @@ body:not([data-page="read"]) .vnote { display: none; }
 .vsw.pulse { animation: ring 1.6s ease-out infinite; border-radius: 12px; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(34,52,184,.55); } 100% { box-shadow: 0 0 0 14px rgba(34,52,184,0); } }
 @media (prefers-reduced-motion: reduce) { .vsw.pulse { animation: none; box-shadow: 0 0 0 4px rgba(34,52,184,.4); } }
+
+.vnote .vhint { margin-left: auto; align-self: flex-end; display: inline-flex; align-items: flex-end; gap: 4px; font-size: 1.2rem; color: var(--ink); transform: rotate(-2deg); white-space: nowrap; margin-bottom: -6px; padding-right: 22px; }
+.vnote .vhint svg { width: 40px; height: 46px; margin-top: -34px; }
+@media (max-width: 760px) { .vnote .vhint { display: none; } }
