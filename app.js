@@ -39,13 +39,26 @@
       vbtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
       store.set('pn-view', v);
       const p = $('#problem'); if (p) { setOpen(p, v === 'full'); syncAll(); }
-      if (!keepScroll) window.scrollTo(0, 0);
+      if (!keepScroll) { window.scrollTo(0, 0); document.dispatchEvent(new Event('pn-view')); }
     };
     vbtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
-    const tf = $('.tofull'); if (tf) tf.addEventListener('click', () => setView('full'));
+    $$('[data-setview]').forEach(b => b.addEventListener('click', () => setView(b.dataset.setview)));
     const qv = new URLSearchParams(location.search).get('view');
     const hashSec = location.hash && document.getElementById(location.hash.slice(1));
     setView(qv === 'full' || qv === 'quick' ? qv : (hashSec && hashSec.classList.contains('sec') && hashSec.id !== 'problem') ? 'full' : (store.get('pn-view') === 'full' ? 'full' : 'quick'), true);
+  }
+
+  /* ---------- first-visit pointer at the Quick / Full switch ---------- */
+  const ft = $('#ftux'), sw = $('.vsw');
+  if (ft && sw) {
+    let shown = false;
+    const place = () => { const r = sw.getBoundingClientRect(); ft.style.top = (r.bottom + 56) + 'px'; ft.style.right = Math.max(16, window.innerWidth - r.right) + 'px'; };
+    const hide = () => { ft.hidden = true; sw.classList.remove('pulse'); store.set('pn-ftux', '1'); };
+    if (!store.get('pn-ftux')) setTimeout(() => { place(); ft.hidden = false; sw.classList.add('pulse'); shown = true; }, 900);
+    window.addEventListener('resize', () => { if (shown && !ft.hidden) place(); });
+    $('#ftuxok').addEventListener('click', hide);
+    $$('.vsw button').forEach(b => b.addEventListener('click', hide));
+    document.addEventListener('pn-view', hide);
   }
 
   /* ---------- section nav highlight ---------- */
