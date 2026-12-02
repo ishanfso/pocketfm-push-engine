@@ -1,9 +1,8 @@
-# A push engine that learns, not a timetable
+# How I would approach a smarter push engine
 
-An independent case study on a smarter, AI-led push notification engine for an audio-drama app, by [Ishan Sharma](https://ishansharma.co).
+An independent case response on a smarter, AI-led push notification engine for an audio-drama app, by [Ishan Sharma](https://ishansharma.co).
 
-- The write-up (document and talk-track views) with diagrams
-- A simulator: pick a listener, watch the engine decide, compare with a fixed timetable
-- Audio narration (AI voice, reading my own script)
+- The case: assumptions, what is wrong today, what I would build, what changes, and the plan
+- A model explorer: pick a listener and watch the engine decide, see what it does across a million listeners, and see which assumptions would change the answer
 
-Not affiliated with or endorsed by Pocket FM. Simulator numbers, shows and copy are illustrative assumptions.
+Not affiliated with or endorsed by Pocket FM. All numbers, weights and copy are illustrative assumptions.

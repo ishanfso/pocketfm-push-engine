@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Model explorer</title>
+<meta name="description" content="A small working model of the push engine: pick a listener, see what the engine decides and why, then see what it does to a million listeners.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="Model explorer"><meta property="og:description" content="A small working model of the push engine: pick a listener, see what the engine decides and why, then see what it does to a million listeners.">
+<meta property="og:url" content="https://ishanfso.github.io/pocketfm-push-engine/explorer.html"><meta property="og:image" content="https://ishanfso.github.io/pocketfm-push-engine/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ishanfso.github.io/pocketfm-push-engine/og.png">
+<meta name="theme-color" content="#eef0f5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1796228339"><link rel="stylesheet" href="v2.css?v=1796228339">
+</head><body><header class="top"><div class="wrap"><a class="me" href="index.html">Ishan Sharma</a>
+<nav aria-label="Pages"><a href="index.html" class="">The case</a><a href="explorer.html" class="on">Model explorer</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap"><p class="kicker">Pocket FM · push notification case</p>
+<h1>Model <span class="pn">explorer</span></h1>
+<p class="lede">The same maths I use in the case, made playable. Describe a listener and watch the engine decide. Then see what that does across a million listeners, and which assumptions would change the answer. Every weight is made up, so read it as logic, not as a forecast.</p></div></div>
+<div class="wrap">
+<div class="tabs" role="tablist" aria-label="Views">
+<button role="tab" data-tab="one" aria-selected="true">One listener</button>
+<button role="tab" data-tab="many" aria-selected="false">A million listeners</button>
+<button role="tab" data-tab="what" aria-selected="false">What would change the answer</button></div>
+
+<section class="xpanel" id="tab-one">
+<p class="muted lead2">Pick a listener, or change anything below. The engine reads their state, scores every push that could go, and sends the best one only if it is worth interrupting for.</p>
+<div id="presets" class="xpresets" aria-label="Example listeners"></div>
+<div class="card verdict" id="verdict" aria-live="polite"></div>
+<div class="card"><h3>Today's timetable against the engine</h3><div id="tl"></div>
+<p class="muted small">Grey dots are the fixed times today's timetable sends at. The shaded band is when this listener usually listens; the engine aims for 15 minutes before it.</p></div>
+<div class="grid2"><div class="card"><h3>The listener</h3><div id="ctl" class="ctl"></div></div>
+<div class="stack"><div class="card"><h3>Every push that could go, and what it is worth</h3>
+<p class="muted small">Without any push, this listener has a <b id="base">–</b> chance of listening in the next 3 hours. Each bar shows how far a push would move that. Score = extra chance × the push's value − tiredness − the cost of interrupting. Send the top one only if its score is above zero.</p>
+<div id="cands"></div></div>
+<div class="card"><h3>Why the hour matters</h3><p class="muted small">The same push scores higher the closer it lands to their usual time. The engine picks the best hour that is still left today.</p><div id="curve"></div></div></div></div>
+</section>
+
+<section class="xpanel" id="tab-many" hidden>
+<p class="muted lead2">Say who your listeners are, and what you believe about them. The totals below are for 1 million listeners over 28 days, today's timetable against the engine.</p>
+<div class="grid2"><div class="card"><h3>Who the listeners are</h3><div id="mix" class="ctl"></div><button type="button" class="link" id="resetmix">Reset to the defaults</button></div>
+<div class="card"><h3>What I am assuming</h3><div id="assume" class="ctl"></div></div></div>
+<div class="xcallout" id="gain"></div>
+<div id="stats" class="stats"></div>
+<div class="card"><h3>What the engine does for each kind of listener</h3><div class="tblwrap"><table class="plain"><thead><tr><th>Listener</th><th>Share</th><th>Today sends</th><th>Engine</th></tr></thead><tbody id="arch"></tbody></table></div></div>
+</section>
+
+<section class="xpanel" id="tab-what" hidden>
+<p class="muted lead2">A model is only as good as the assumptions behind it. These charts show which ones matter, and what it takes to prove the gain for real.</p>
+<div class="card"><h3>Which assumptions move the gain most</h3><p class="muted small">Each bar shows how much the engine's gain over today (net value over 28 days) changes when one assumption moves across a sensible range. The line is the default.</p><div id="tor"></div></div>
+<div class="card"><h3>When would the old timetable win?</h3><p class="muted small">The more listeners return on their own anyway, the less a push adds. Even at very high values the engine stays ahead here, because it also avoids mutes.</p><div id="qc"></div></div>
+<div class="grid2">
+<div class="card"><h3>How big a holdout do we need?</h3><p class="muted small">A permanent holdout lets us prove a gain. The bigger it is, the smaller the lift we can see. Dots mark 5,000, 14,400, 50,000 and 200,000 listeners.</p><div id="hold"></div>
+<label class="f"><span>How much listening days vary between listeners (std dev, days in 28)<b id="sg">9</b></span><input type="range" id="sigma" min="4" max="14" step="1" value="9"></label></div>
+<div class="card"><h3>What must an LLM feature earn?</h3><p class="muted small">At ₹60,000 a month and ₹2 a listening day, copy written by an LLM has to add about <b id="nd">30,000</b> listening days a month. For 1 million listeners that is <b id="need">0.030</b> days each.</p><div id="llm"></div></div></div>
+</section>
+</div></main>
+<footer class="foot"><div class="wrap"><p>A case response by Ishan Sharma for the Pocket FM push-notification case. Written from the case text alone, so every number is made up to show how I think.</p></div></footer>
+<script src="pnmodel.js?v=1796228339"></script><script src="explorer.js?v=1796228339"></script>
+</body></html>
